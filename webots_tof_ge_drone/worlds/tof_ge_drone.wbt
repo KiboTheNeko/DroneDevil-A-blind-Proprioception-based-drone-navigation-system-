@@ -1,0 +1,311 @@
+#VRML_SIM R2023b utf8
+
+WorldInfo {
+  info [
+    "Quadrotor IMU + ToF Self-Tuning Kalman Filter & Ground-Effect Compensation Demo"
+  ]
+  title "ToF Ground-Effect & Adaptive KF Quadrotor"
+  basicTimeStep 4
+  FPS 60
+  defaultDamping Damping {
+    linear 0.08
+    angular 0.08
+  }
+}
+
+Viewpoint {
+  orientation -0.18 0.22 0.96 2.25
+  position 2.15 -1.85 1.15
+  follow "ToF_GE_Drone"
+  followType "Pan and Tilt Shot"
+}
+
+Background {
+  skyColor [
+    0.72 0.82 0.94
+  ]
+}
+
+DirectionalLight {
+  ambientIntensity 0.65
+  direction -0.45 0.35 -0.82
+  intensity 1.4
+  castShadows TRUE
+}
+
+# Flat indoor test floor (12m x 12m, zero external PROTO dependencies)
+Solid {
+  translation 0 0 -0.025
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.83 0.85
+        roughness 0.85
+        metalness 0.0
+      }
+      geometry Box {
+        size 12 12 0.05
+      }
+    }
+  ]
+  name "test_floor"
+  boundingObject Box {
+    size 12 12 0.05
+  }
+}
+
+# Visual reference pad at takeoff origin (x=0, y=0)
+Solid {
+  translation 0 0 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.22 0.45 0.78
+        roughness 0.7
+        metalness 0.0
+      }
+      geometry Cylinder {
+        height 0.002
+        radius 0.35
+      }
+    }
+  ]
+  name "takeoff_pad"
+}
+
+# 30 cm Floor-Step Obstacle Box (for Stage 1 Mahalanobis gate rejection test)
+Solid {
+  translation 1.2 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.86 0.42 0.16
+        roughness 0.6
+        metalness 0.0
+      }
+      geometry Box {
+        size 0.65 0.85 0.30
+      }
+    }
+  ]
+  name "floor_step_box_30cm"
+  boundingObject Box {
+    size 0.65 0.85 0.30
+  }
+}
+
+# Quadrotor Robot (Supervisor enabled to inject physical ground-effect lift + HUD)
+DEF DRONE Robot {
+  translation 0 0 0.111
+  rotation 0 0 1 0
+  name "ToF_GE_Drone"
+  supervisor TRUE
+  controller "tof_ge_controller"
+  children [
+    # Main CAD Frame (exported in meters from CadQuery assembly)
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.22 0.24 0.28
+        roughness 0.45
+        metalness 0.35
+      }
+      geometry Mesh {
+        url [
+          "../meshes/frame.stl"
+        ]
+      }
+    }
+
+    # --- Sensors ---
+    InertialUnit {
+      name "imu"
+    }
+    Accelerometer {
+      name "accel"
+      lookupTable [
+        -100 -100 0.002
+        100 100 0.002
+      ]
+    }
+    Gyro {
+      name "gyro"
+    }
+    # Downward-facing VL53L1X-class Laser ToF (local +X rotated +90 deg around +Y -> points -Z)
+    DistanceSensor {
+      translation 0 0 -0.0135
+      rotation 0 1 0 1.57079632679
+      name "tof_down"
+      type "laser"
+      lookupTable [
+        0 0 0
+        4.0 4.0 0.004
+      ]
+      numberOfRays 1
+      aperture 0.05
+    }
+
+    # --- 4 Visual Propellers on HingeJoints (10-inch, R = 0.127 m) ---
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor 0.1591 0.1591 0.0415
+      }
+      device [
+        RotationalMotor {
+          name "prop_fl"
+          maxVelocity 250
+        }
+      ]
+      endPoint Solid {
+        translation 0.1591 0.1591 0.0415
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.85 0.20 0.18
+              roughness 0.4
+              metalness 0.1
+            }
+            geometry Mesh {
+              url [
+                "../meshes/propeller.stl"
+              ]
+            }
+          }
+        ]
+        name "prop_fl_solid"
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor -0.1591 0.1591 0.0415
+      }
+      device [
+        RotationalMotor {
+          name "prop_rl"
+          maxVelocity 250
+        }
+      ]
+      endPoint Solid {
+        translation -0.1591 0.1591 0.0415
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.15 0.16 0.18
+              roughness 0.4
+              metalness 0.1
+            }
+            geometry Mesh {
+              url [
+                "../meshes/propeller.stl"
+              ]
+            }
+          }
+        ]
+        name "prop_rl_solid"
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor -0.1591 -0.1591 0.0415
+      }
+      device [
+        RotationalMotor {
+          name "prop_rr"
+          maxVelocity 250
+        }
+      ]
+      endPoint Solid {
+        translation -0.1591 -0.1591 0.0415
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.15 0.16 0.18
+              roughness 0.4
+              metalness 0.1
+            }
+            geometry Mesh {
+              url [
+                "../meshes/propeller.stl"
+              ]
+            }
+          }
+        ]
+        name "prop_rr_solid"
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor 0.1591 -0.1591 0.0415
+      }
+      device [
+        RotationalMotor {
+          name "prop_fr"
+          maxVelocity 250
+        }
+      ]
+      endPoint Solid {
+        translation 0.1591 -0.1591 0.0415
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.85 0.20 0.18
+              roughness 0.4
+              metalness 0.1
+            }
+            geometry Mesh {
+              url [
+                "../meshes/propeller.stl"
+              ]
+            }
+          }
+        ]
+        name "prop_fr_solid"
+      }
+    }
+  ]
+
+  # Lightweight ODE collision geometry matching the CAD skid footprint
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.025
+        children [
+          Box {
+            size 0.36 0.36 0.06
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.075 -0.105
+        children [
+          Box {
+            size 0.21 0.012 0.011
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.075 -0.105
+        children [
+          Box {
+            size 0.21 0.012 0.011
+          }
+        ]
+      }
+    ]
+  }
+
+  physics Physics {
+    density -1
+    mass 1.0
+    centerOfMass [
+      0 0 0.01
+    ]
+    inertiaMatrix [
+      0.014 0.014 0.024
+      0 0 0
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "home": {
+    "name": "BRAC University Merul Badda, Dhaka",
+    "lat": 23.773,
+    "lon": 90.4246,
+    "alt_m": 10.0
+  },
+  "gps_denied_enu_waypoints": [
+    {
+      "seq": 0,
+      "lat": 23.773,
+      "lon": 90.4246,
+      "x_east_m": 0.0,
+      "y_north_m": 0.0,
+      "z_up_m": 0.8
+    },
+    {
+      "seq": 1,
+      "lat": 23.773,
+      "lon": 90.424651,
+      "x_east_m": 5.196,
+      "y_north_m": 0.0,
+      "z_up_m": 0.8
+    },
+    {
+      "seq": 2,
+      "lat": 23.773027,
+      "lon": 90.4246,
+      "x_east_m": 0.0,
+      "y_north_m": 3.006,
+      "z_up_m": 1.35
+    },
+    {
+      "seq": 3,
+      "lat": 23.773,
+      "lon": 90.4246,
+      "x_east_m": 0.0,
+      "y_north_m": 0.0,
+      "z_up_m": 0.15
+    }
+  ]
+}

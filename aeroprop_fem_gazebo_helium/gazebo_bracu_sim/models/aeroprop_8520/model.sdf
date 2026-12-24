@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="aeroprop_8520">
+    <link name="base_link">
+      <inertial>
+        <mass>0.058</mass>
+        <inertia>
+          <ixx>0.000045</ixx><iyy>0.000045</iyy><izz>0.000080</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><box><size>0.12 0.12 0.03</size></box></geometry>
+      </collision>
+      <visual name="vis">
+        <geometry><box><size>0.045 0.045 0.012</size></box></geometry>
+        <material><ambient>0.08 0.36 0.18 1</ambient><diffuse>0.08 0.36 0.18 1</diffuse></material>
+      </visual>
+
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>250</update_rate>
+        <topic>/aeroprop/imu</topic>
+      </sensor>
+
+      <!-- Downward VL53L1X ToF (1-ray lidar pointing -Z) -->
+      <sensor name="tof_down" type="gpu_lidar">
+        <pose>0 0 -0.008 0 1.5707963 0</pose>
+        <update_rate>50</update_rate>
+        <topic>/aeroprop/tof_down</topic>
+        <lidar>
+          <scan><horizontal><samples>1</samples><min_angle>0</min_angle><max_angle>0</max_angle></horizontal></scan>
+          <range><min>0.02</min><max>4.0</max><resolution>0.005</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.012</stddev></noise>
+        </lidar>
+      </sensor>
+
+      <!-- Forward IR Collision Guard (+X) -->
+      <sensor name="ir_front" type="gpu_lidar">
+        <pose>0.024 0 0.004 0 0 0</pose>
+        <update_rate>50</update_rate>
+        <topic>/aeroprop/ir_front</topic>
+        <lidar>
+          <scan><horizontal><samples>3</samples><min_angle>-0.08</min_angle><max_angle>0.08</max_angle></horizontal></scan>
+          <range><min>0.04</min><max>0.80</max><resolution>0.01</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.015</stddev></noise>
+        </lidar>
+      </sensor>
+    </link>
+
+    <!-- Velocity-control plugin for executing GPS-denied proprioceptive trajectory -->
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <link_name>base_link</link_name>
+      <topic>/aeroprop/cmd_vel</topic>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,42 @@
+** Drc report for aeroprop_fc.kicad_pcb **
+** Created on 2026-12-24T01:38:34 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 8 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(81.5000 mm, 81.5000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(81.5000 mm, 118.5000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(118.5000 mm, 118.5000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(118.5000 mm, 81.5000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Module'
+    Local override; warning
+    @(100.0000 mm, 100.0000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Sensor_Motion'
+    Local override; warning
+    @(100.0000 mm, 100.0000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Sensor_ToF'
+    Local override; warning
+    @(100.0000 mm, 109.0000 mm): Footprint <no reference designator>
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector'
+    Local override; warning
+    @(100.0000 mm, 79.5000 mm): Footprint <no reference designator>
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

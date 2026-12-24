@@ -1,0 +1,9 @@
+.venv/
+.pio/
+__pycache__/
+*.pyc
+*.FCBak
+*.wbproj
+*.kicad_prl
+build/
+webots_tof_ge_drone/controllers/tof_ge_controller/tof_ge_controller

@@ -1,0 +1,18 @@
+{
+  "material": "CF-PETG (E=3.5 GPa, rho=1270 kg/m^3, Sy=50 MPa)",
+  "load_case": "4x 0.65 N upward thrust (2x max 8520 thrust)",
+  "applied_fz_sum_n": 2.5974,
+  "mass_g": 12.07,
+  "nodes": 40287,
+  "elements": 20672,
+  "fixed_faces_count": 4,
+  "load_faces_count": 4,
+  "max_von_mises_mpa": 1.388,
+  "p99_von_mises_mpa": 0.901,
+  "max_vm_location_mm": [19.965, -19.965, 5.5],
+  "max_displacement_mm": 0.0403,
+  "max_disp_location_mm": [44.1015, -43.2529, 10.0],
+  "safety_factor": 36.03,
+  "pass_criteria": true,
+  "frd_file": "aeroprop_fem_gazebo_helium/freecad_fem/aeroprop_8520_fem.frd"
+}

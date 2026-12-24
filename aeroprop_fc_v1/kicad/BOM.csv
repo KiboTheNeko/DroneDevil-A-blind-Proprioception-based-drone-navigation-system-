@@ -1,0 +1,16 @@
+Ref,Value,Package,Qty,Notes
+U1,ESP32-C3 SuperMini,18x22.5mm Module,1,Solder direct; onboard 3.3V LDO fed from +5V_LOGIC
+U2,MPU-6050,QFN-24 (4x4mm),1,I2C 0x68 (AD0=GND) centered at CoM
+U3,VL53L1X,Breakout / LGA-12,1,I2C 0x29 nadir-facing on B.Cu
+U4-U7,INA226,MSOP-10,4,I2C 0x40/0x41/0x42/0x43 per-motor current & bus V
+RS1-RS4,20 mOhm 1% 0.5W,1206 SMD,4,Inline high-side shunt per motor (+BATT -> M_POS)
+Q1-Q4,AO3400A,SOT-23,4,Low-side NMOS 8520 coreless motor drivers
+D1-D4,SS34 (or 1N5819),SMA SMD,4,Schottky flyback diodes across motor terminals
+R1-R4,100 Ohm,0603 SMD,4,MOSFET gate series resistors
+R5-R8,10 kOhm,0603 SMD,4,MOSFET gate pull-down resistors
+R9-R10,4.7 kOhm,0603 SMD,2,I2C SDA/SCL pull-ups to +3V3
+R11-R12,10 kOhm,0603 SMD,2,Forward IR 5V->2.5V ADC voltage divider
+U8,5V Boost (MT3608/Mini-5V),SOT-23-6 / Mini Module,1,Clean +5V_LOGIC rail from 1S LiPo
+J_BAT,JST-PH 2-pin,2.0mm Pitch,1,1S 500-600 mAh LiPo input
+J_IR,Sharp GP2Y0A41SK0F Header,2.54mm 3-pin,1,Forward IR obstacle sensor (+X edge)
+H1-H4,M3 Mounting Holes,3.2mm NPTH (37x37mm pitch),4,Fits 6x3x8mm M3 anti-vibration rubber dampers

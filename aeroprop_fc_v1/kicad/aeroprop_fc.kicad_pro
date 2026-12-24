@@ -1,0 +1,5 @@
+{
+  "board": { "design_settings": { "rules": { "min_track_width": 0.2, "min_via_diameter": 0.5 } } },
+  "meta": { "filename": "aeroprop_fc.kicad_pro", "version": 1 },
+  "net_settings": { "classes": [ { "name": "Default", "track_width": 0.25 }, { "name": "Power", "track_width": 1.2 } ] }
+}
