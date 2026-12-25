@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="courtyard_bay">
+    <static>true</static>
+    <link name="facade">
+      <collision name="wall"><pose>0 0 3 0 0 0</pose>
+        <geometry><box><size>2 5 6</size></box></geometry></collision>
+      <visual name="wall"><pose>0 0 3 0 0 0</pose>
+        <geometry><box><size>2 5 6</size></box></geometry>
+        <material><diffuse>0.77 0.68 0.53 1</diffuse></material></visual>
+      <visual name="glass"><pose>-1 0 3 0 0 0</pose>
+        <geometry><box><size>0.04 4.65 5.5</size></box></geometry>
+        <material><diffuse>0.1 0.29 0.36 1</diffuse></material></visual>
+      <visual name="mullion"><pose>-1.05 0 3 0 0 0</pose>
+        <geometry><box><size>0.1 0.095 5.6</size></box></geometry>
+        <material><diffuse>0.52 0.58 0.61 1</diffuse></material></visual>
+      <visual name="balcony"><pose>-1.1 0 3 0 0 0</pose>
+        <geometry><box><size>0.8 5 0.35</size></box></geometry>
+        <material><diffuse>0.84 0.79 0.65 1</diffuse></material></visual>
+      <visual name="roof"><pose>-1.1 0 6 0 0 0</pose>
+        <geometry><box><size>0.8 5 0.25</size></box></geometry>
+        <material><diffuse>0.84 0.79 0.65 1</diffuse></material></visual>
+      <visual name="planter"><pose>-1.55 0 0.2 0 0 0</pose>
+        <geometry><box><size>1 4.8 0.4</size></box></geometry>
+        <material><diffuse>0.42 0.22 0.14 1</diffuse></material></visual>
+      <visual name="hedge"><pose>-1.55 0 0.59 0 0 0</pose>
+        <geometry><box><size>0.92 4.65 0.42</size></box></geometry>
+        <material><diffuse>0.12 0.36 0.08 1</diffuse></material></visual>
+      <collision name="planter"><pose>-1.55 0 0.4 0 0 0</pose>
+        <geometry><box><size>1 4.8 0.8</size></box></geometry></collision>
+    </link>
+  </model>
+</sdf>

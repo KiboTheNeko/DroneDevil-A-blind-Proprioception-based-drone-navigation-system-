@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="aeroprop_8520">
+    <link name="base_link">
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.058</mass>
+        <inertia>
+          <ixx>0.000045</ixx><iyy>0.000045</iyy><izz>0.000080</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><box><size>0.12 0.12 0.03</size></box></geometry>
+      </collision>
+      <visual name="pcb_vis">
+        <geometry><box><size>0.045 0.045 0.012</size></box></geometry>
+        <material><ambient>0.08 0.42 0.20 1</ambient><diffuse>0.08 0.42 0.20 1</diffuse></material>
+      </visual>
+      <visual name="nose_marker">
+        <pose>0.035 0 0.004 0 0 0</pose>
+        <geometry><box><size>0.025 0.010 0.006</size></box></geometry>
+        <material><ambient>0.95 0.20 0.15 1</ambient><diffuse>0.95 0.20 0.15 1</diffuse></material>
+      </visual>
+
+      <!-- 55 mm rotors and diagonal arms inside the original 120 mm footprint. -->
+      <visual name="arm_a">
+        <pose>0 0 0 0 0 0.7854</pose>
+        <geometry><box><size>0.094 0.009 0.007</size></box></geometry>
+        <material><diffuse>0.04 0.05 0.08 1</diffuse></material>
+      </visual>
+      <visual name="arm_b">
+        <pose>0 0 0 0 0 -0.7854</pose>
+        <geometry><box><size>0.094 0.009 0.007</size></box></geometry>
+        <material><diffuse>0.04 0.05 0.08 1</diffuse></material>
+      </visual>
+      <visual name="shell">
+        <pose>0 0 0.008 0 0 0</pose>
+        <geometry><box><size>0.044 0.031 0.011</size></box></geometry>
+        <material><diffuse>1 0.28 0.01 1</diffuse><emissive>0.45 0.07 0 1</emissive></material>
+      </visual>
+      <visual name="front_left">
+        <pose>0.032 0.032 0.012 0 0 0</pose>
+        <geometry><cylinder><radius>0.0275</radius><length>0.003</length></cylinder></geometry>
+        <material><diffuse>1 0.48 0.01 1</diffuse><emissive>0.48 0.13 0 1</emissive></material>
+      </visual>
+      <visual name="front_right">
+        <pose>0.032 -0.032 0.012 0 0 0</pose>
+        <geometry><cylinder><radius>0.0275</radius><length>0.003</length></cylinder></geometry>
+        <material><diffuse>1 0.48 0.01 1</diffuse><emissive>0.48 0.13 0 1</emissive></material>
+      </visual>
+      <visual name="rear_left">
+        <pose>-0.032 0.032 0.012 0 0 0</pose>
+        <geometry><cylinder><radius>0.0275</radius><length>0.003</length></cylinder></geometry>
+        <material><diffuse>0.01 0.48 0.85 1</diffuse><emissive>0 0.17 0.35 1</emissive></material>
+      </visual>
+      <visual name="rear_right">
+        <pose>-0.032 -0.032 0.012 0 0 0</pose>
+        <geometry><cylinder><radius>0.0275</radius><length>0.003</length></cylinder></geometry>
+        <material><diffuse>0.01 0.48 0.85 1</diffuse><emissive>0 0.17 0.35 1</emissive></material>
+      </visual>
+      <visual name="motor_fl"><pose>0.032 0.032 0.002 0 0 0</pose>
+        <geometry><cylinder><radius>0.005</radius><length>0.026</length></cylinder></geometry></visual>
+      <visual name="motor_fr"><pose>0.032 -0.032 0.002 0 0 0</pose>
+        <geometry><cylinder><radius>0.005</radius><length>0.026</length></cylinder></geometry></visual>
+      <visual name="motor_rl"><pose>-0.032 0.032 0.002 0 0 0</pose>
+        <geometry><cylinder><radius>0.005</radius><length>0.026</length></cylinder></geometry></visual>
+      <visual name="motor_rr"><pose>-0.032 -0.032 0.002 0 0 0</pose>
+        <geometry><cylinder><radius>0.005</radius><length>0.026</length></cylinder></geometry></visual>
+
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>250</update_rate>
+        <topic>/aeroprop/imu</topic>
+      </sensor>
+
+      <!-- Downward VL53L1X ToF (1-ray pointing -Z, outside 0.03m collision box bottom) -->
+      <sensor name="tof_down" type="gpu_lidar">
+        <pose>0 0 -0.016 0 1.5707963 0</pose>
+        <update_rate>50</update_rate>
+        <topic>/aeroprop/tof_down</topic>
+        <lidar>
+          <scan><horizontal><samples>1</samples><min_angle>0</min_angle><max_angle>0</max_angle></horizontal></scan>
+          <range><min>0.02</min><max>4.0</max><resolution>0.005</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.008</stddev></noise>
+        </lidar>
+      </sensor>
+
+      <!-- Forward IR Collision Guard (5-ray fan +/-25 deg for left/right detour selection) -->
+      <sensor name="ir_front" type="gpu_lidar">
+        <pose>0.024 0 0.004 0 0 0</pose>
+        <update_rate>50</update_rate>
+        <topic>/aeroprop/ir_front</topic>
+        <lidar>
+          <scan><horizontal><samples>5</samples><min_angle>-0.4363</min_angle><max_angle>0.4363</max_angle></horizontal></scan>
+          <range><min>0.04</min><max>0.85</max><resolution>0.01</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.012</stddev></noise>
+        </lidar>
+      </sensor>
+    </link>
+
+    <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+      <link_name>base_link</link_name>
+      <topic>/aeroprop/cmd_vel</topic>
+    </plugin>
+
+    <!-- Pose for evaluation, arrival checks and optional GUI demo feedback. -->
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_link_pose>false</publish_link_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>false</publish_nested_model_pose>
+      <use_pose_vector_msg>false</use_pose_vector_msg>
+      <update_frequency>50</update_frequency>
+    </plugin>
+  </model>
+</sdf>

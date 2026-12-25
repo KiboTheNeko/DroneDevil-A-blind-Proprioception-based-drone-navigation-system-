@@ -6,6 +6,33 @@ A small quadrotor that navigates without camera or GPS, using an IMU, a downward
 
 ![Webots run: the altitude filter rejects the ToF jump over a 30 cm box](demo.gif)
 
+## Video
+
+**Upcoming on YouTube:** https://youtu.be/xnhMHqkAUAI
+
+## Multi-terrain Gazebo flight
+
+A five-waypoint courtyard course over dark asphalt, water, a terrace, a ramp and a trench, with two pillars to fly around.
+
+![Gazebo chase view with the downward ToF and forward IR beams](reports/multiterrain/demo/sensor-view.png)
+
+One headless lap per altitude mode, checked by `check_course.py`:
+
+| Mode | Waypoints | Closest pillar gap (m) | Terrace altitude error (cm) | Trench altitude error (cm) |
+|---|---|---|---|---|
+| Terrain following (ToF) | 5/5 | 0.26 | 1.69 | 2.68 |
+| Constant height | 5/5 | 0.32 | 0.29 | 0.80 |
+
+Errors are mean absolute values against simulator ground truth. Read them with the [limitations](#limitations): in constant-height mode ToF updates are rejected while travelling and the simulator executes velocity commands almost ideally, so its small errors say little about the estimator.
+
+```sh
+./aeroprop_qgc_multiterrain_gazebo/run.sh                    # GUI, loops the course
+./aeroprop_qgc_multiterrain_gazebo/run.sh terrain headless   # one checked lap
+./aeroprop_qgc_multiterrain_gazebo/run.sh inertial headless
+```
+
+This needs a local Podman image, `localhost/spray-sim:gz`, which this repo does not build. The GUI run also uses simulator position feedback. See the [launch guide](launch_guide.md) for the sensor overlay, minimap and QGroundControl options.
+
 ## Current results
 
 ### Flying over a 30 cm box (Webots, one seeded run per configuration)
@@ -43,7 +70,8 @@ Free air, ground effect or front wall, classified correctly on about 85% of samp
 
 - **Simulated plant does not match the hardware.** The Webots drone is 1.0 kg with 127 mm rotor radius. The 8520-motor frame makes about 2.6 N of thrust in total, too little to lift 1 kg.
 - **Current sensing is synthetic.** The controller generates motor currents from the simulator's true ground effect and wall distance, plus noise. The regime accuracy does not show real-world performance.
-- **Gazebo mission is not reproducible from this repo.** `reports/gazebo_bracu_mission.csv` is a logged run, but its closed-loop runner is not included. The script in `gazebo_bracu_sim/scripts/` only integrates commanded velocity (open loop, no sensor feedback).
+- **Legacy Gazebo log:** the original runner for `reports/gazebo_bracu_mission.csv` is missing. The multi-terrain flight above uses a separate world and controller.
+- **Gazebo flight is not fully blind.** Headless laps take yaw and waypoint arrival from Gazebo ground truth, and estimate horizontal position by integrating commanded velocity. Gravity is disabled, and surface reflectance noise is added in software.
 - **PCB is a skeleton.** Power stage, shunts, connectors and routing are missing, so the clean DRC means little.
 - **No cost estimate yet.** The BOM has no prices.
 - Each configuration was run once with one seed.
@@ -54,6 +82,7 @@ Free air, ground effect or front wall, classified correctly on about 85% of samp
 |---|---|
 | `webots_tof_ge_drone/` | Webots world, C++ controller and estimator ([guide](webots_tof_ge_drone/README.md)) |
 | `aeroprop_fc_v1/` | ESP32-C3 firmware and KiCad board |
+| `aeroprop_qgc_multiterrain_gazebo/` | Multi-terrain world, flight controller, minimap and checker |
 | `aeroprop_fem_gazebo_helium/` | Frame FEM, Gazebo world and model, runbook |
 | `reports/` | Ablation logs, figures, LaTeX tables, [detailed summary](reports/paper_results_summary.md) |
 | `*.step` | Frame and flight controller CAD |

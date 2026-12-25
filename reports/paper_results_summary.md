@@ -29,16 +29,19 @@ Identical 1.0 kg plant, `R = 0.127 m`, `basicTimeStep = 4 ms`, 50 Hz ToF with 20
 
 | Run | Box Surge vs Pre-Box (cm) | Box Est. RMSE (cm) | Gate Rej. (6.2–11 s) | IGE Est. RMSE (cm) | IGE SS Track RMSE (cm) | Trans. Est. RMSE (cm) | Touchdown `v_z` (cm/s) | Bounces | `C_a` @ 19 s | Regime Acc. (%) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `01_baseline_static_kf_pid` | 46.56 | 27.55 | 0/240 | 0.06 | 1.03 | 2.09 | 0.50 | 0 | 0.451 | 85.1 |
-| `02_current_only_ige` | 46.56 | 27.55 | 0/240 | 0.05 | 0.46 | 2.09 | 2.00 | 0 | 0.457 | 85.3 |
-| `03_stage1_stage2_tof_ge` | **0.69** | **0.56** | 182/240 | **0.07** | 0.30 | **0.13** | **2.50** | **0** | **0.466** | 85.2 |
-| `04_full_aeroprop_system` | **0.69** | **0.56** | 182/240 | **0.07** | 0.30 | **0.13** | **2.50** | **0** | **0.466** | **85.2** |
+| `01_baseline_static_kf_pid` | 46.56 | 27.55 | 0/240 | 0.06 | 1.03 | 2.09 | 0.50 | 0 | —* | —* |
+| `02_current_only_ige` | 46.56 | 27.55 | 0/240 | 0.05 | 0.46 | 2.09 | 2.00 | 0 | —* | —* |
+| `03_stage1_stage2_tof_ge` | **0.69** | **0.56** | 182/240 | **0.07** | **0.30** | **0.13** | **2.50** | **0** | **0.466** | —* |
+| `04_full_aeroprop_system` | **0.69** | **0.56** | 182/240 | **0.07** | **0.30** | **0.13** | **2.50** | **0** | **0.466** | **85.2** |
+
+*\*Logged passively, not in loop: `C_a` was passive in `01`/`02` (raw CSV still logs `0.451`/`0.457`), and the 4-ch current regime observer was passive in `01–03` (raw CSV still logs `85.1%`/`85.3%`/`85.2%`).*
 
 ### Honest Findings & Phase 3 Improvements
 1. **Box-step rejection (`67×` surge reduction, `46.56 → 0.69 cm`):** Adding `floor_step_gate_m = 0.18 m` (in both `tof_ge_control.hpp` copies) plus the tightened `±5 cm` conditional anti-windup band cut box surge from `46.56 cm` (`01`/`02`) to **`0.69 cm`** (`03`/`04`, beating `< 3.0 cm` target) and box estimation RMSE from `27.55 cm` to **`0.56 cm`**.
 2. **IGE tracking RMSE (`5.36 → 0.298 cm`, strictly `< 01`):** Applying `1/gamma` cleanly to gravity feedforward + PID (without the conflicting DOB double-count) plus retuned Z PID (`Kp = 11.0, Ki = 4.5, Kd = 6.2`) and `±5 cm` conditional anti-windup dropped `03`/`04` steady-state IGE tracking RMSE (`14.5–19 s`) to **`0.298 cm`** (strictly below `01` = `1.029 cm` and `02` = `0.460 cm`, well under `< 1.0 cm` target; max error **`1.03 cm`**).
 3. **Airborne/contact gate on `C_a` (`[0.4873, 0.4879]` after touchdown):** Freezing `C_a` when `z_est < 0.08 m` or `thrust_cmd < 0.55 * m * g` (coupled with Phase 4 touchdown motor idle detection and `ca_adapt_rate = 0.65`) converged `C_a` from `0.35` to **`0.4878`** (`-2.4%` vs true `0.50`, within `±10%`) and completely eliminated post-touchdown drift (`t = 22.4–24.0 s`).
-4. **Identical `03` and `04` trajectories:** Because the sine-wave mission peaks at `x_max ≈ 1.52 m` (`0.38 m` before the virtual wall at `x = 1.90 m`), `ForwardIrGuard` stayed in gentle pitch-limiting without altering altitude; both achieved **`0` collisions** and **`85.2%`** aero-regime accuracy (exceeding `> 85%` target).
+4. **Minimal `03` vs `04` difference in Webots:** Only `t_out_n` (2 rows) and `x_true_m`, `i_fl`, `i_rl`, `diff_fr_a` (1 row each) differ between `03` and `04` (`max |x3 - x4| = 0.0`, `max |z3 - z4| = 0.0` at 4 decimals) because the Webots sine path stops `0.38 m` short of the virtual front wall at `x = 1.90 m`. Active obstacle-avoidance differentiation for `04` is carried by the Gazebo BRACU obstacle suite below.
+5. **Pre-submission hardware items (open):** `aeroprop_fc.kicad_pcb` remains a skeleton (`8` library warnings; missing `RS1–RS4`, `U4–U7`, `Q1–Q4`, `D1–D4`, `U8`, `R1–R12`, `J_BAT`, `J_M1–J_M4`, pads for `U1–U3`, nets `11–20`, and Kelvin shunt routing), and `BOM.csv` needs real supplier unit prices before claiming `< $15` added sensing cost.
 
 ## 4. Gazebo Harmonic 8.15.0 BRAC University Mission (`reports/gazebo_bracu_mission.csv`)
 Executed headlessly inside `localhost/spray-sim:gz` (572 logged sim-clock samples) using `local_mission_map.json` (Home: `23.7730° N, 90.4246° E`, extended `WP#1` to `x = 5.20 m`).

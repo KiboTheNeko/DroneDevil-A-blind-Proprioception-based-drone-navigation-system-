@@ -1,0 +1,110 @@
+{
+  "home": {
+    "name": "BRAC University Permanent Campus, Merul Badda, Dhaka",
+    "lat": 23.773,
+    "lon": 90.4246,
+    "alt_m": 10.0
+  },
+  "default_zone": {
+    "name": "concrete_courtyard",
+    "z_gnd_m": 0.0,
+    "reflectance": 0.88,
+    "tof_sigma_m": 0.01,
+    "p_dropout": 0.0,
+    "p_multipath": 0.0,
+    "multipath_bias_m": [
+      0.0,
+      0.0
+    ],
+    "ca_surface_scale": 1.0
+  },
+  "zones": [
+    {
+      "name": "dark_asphalt",
+      "x_min": 2.0,
+      "x_max": 5.0,
+      "y_min": -1.8,
+      "y_max": 1.8,
+      "z_gnd_m": 0.02,
+      "reflectance": 0.1,
+      "tof_sigma_m": 0.035,
+      "p_dropout": 0.18,
+      "p_multipath": 0.0,
+      "multipath_bias_m": [
+        0.0,
+        0.0
+      ],
+      "ca_surface_scale": 1.0
+    },
+    {
+      "name": "specular_water",
+      "x_min": 5.0,
+      "x_max": 7.6,
+      "y_min": -1.8,
+      "y_max": 1.8,
+      "z_gnd_m": 0.01,
+      "reflectance": 0.96,
+      "tof_sigma_m": 0.022,
+      "p_dropout": 0.08,
+      "p_multipath": 0.22,
+      "multipath_bias_m": [
+        0.45,
+        1.1
+      ],
+      "ca_surface_scale": 0.95
+    },
+    {
+      "name": "step_terrace",
+      "x_min": 7.6,
+      "x_max": 10.0,
+      "y_min": -1.8,
+      "y_max": 1.8,
+      "z_gnd_m": 0.28,
+      "reflectance": 0.82,
+      "tof_sigma_m": 0.012,
+      "p_dropout": 0.01,
+      "p_multipath": 0.0,
+      "multipath_bias_m": [
+        0.0,
+        0.0
+      ],
+      "ca_surface_scale": 1.0
+    },
+    {
+      "name": "sloped_ramp",
+      "x_min": 10.0,
+      "x_max": 11.35,
+      "y_min": -1.8,
+      "y_max": 1.8,
+      "z_gnd_m": 0.14,
+      "z_ramp_start_m": 0.28,
+      "z_ramp_end_m": 0.0,
+      "reflectance": 0.72,
+      "tof_sigma_m": 0.015,
+      "p_dropout": 0.02,
+      "p_multipath": 0.0,
+      "multipath_bias_m": [
+        0.0,
+        0.0
+      ],
+      "ca_surface_scale": 0.96
+    },
+    {
+      "name": "grass_trench",
+      "x_min": 2.0,
+      "x_max": 6.0,
+      "y_min": 2.2,
+      "y_max": 4.8,
+      "z_gnd_m": -0.3,
+      "reflectance": 0.32,
+      "tof_sigma_m": 0.028,
+      "p_dropout": 0.06,
+      "p_multipath": 0.0,
+      "multipath_bias_m": [
+        0.0,
+        0.0
+      ],
+      "ca_surface_scale": 0.78
+    }
+  ]
+}
